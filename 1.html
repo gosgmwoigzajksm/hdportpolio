@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>공학용 계산기 | 바이브코딩 결과물 1</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f4f6f9; --surface:#ffffff; --ink:#0f1b2d; --ink-2:#4a5568; --ink-3:#8a94a6;
+    --line:#e3e8ef; --navy:#0b2545; --steel:#1f4e79; --accent:#00a3e0; --accent-2:#ff7a1a;
+    --radius:16px; --shadow:0 1px 2px rgba(15,27,45,.06),0 8px 24px rgba(15,27,45,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+  .brand i{width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block}
+  .home-btn{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:9px 16px;border-radius:10px;background:var(--navy);color:#fff;transition:background .12s,transform .08s}
+  .home-btn:hover{background:var(--steel)}
+  .home-btn:active{transform:scale(.95)}
+
+  /* HEAD */
+  .page-head{padding:36px 0 24px}
+  .page-head .label{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+  .page-head h1{font-size:clamp(26px,4vw,34px);font-weight:800;letter-spacing:-.03em;margin-top:4px}
+  .page-head p{color:var(--ink-2);font-size:15px;margin-top:6px}
+
+  .layout{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start;padding-bottom:48px}
+  @media(max-width:860px){.layout{grid-template-columns:1fr}}
+
+  /* CALC */
+  .calc{background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+  .screen{background:linear-gradient(135deg,var(--navy),var(--steel));color:#fff;padding:18px 22px 20px;position:relative}
+  .screen-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .modes{display:flex;gap:6px}
+  .chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.75);cursor:pointer;transition:background .1s;user-select:none}
+  .chip:active{transform:scale(.94)}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip.on.second{background:var(--accent-2);border-color:var(--accent-2)}
+  .ans-tag{font-size:12px;color:rgba(255,255,255,.55)}
+  .expr{min-height:28px;font-size:18px;color:rgba(255,255,255,.75);text-align:right;word-break:break-all;font-variant-numeric:tabular-nums}
+  .expr .ghost{color:rgba(255,255,255,.3)}
+  .result{font-size:clamp(34px,7vw,48px);font-weight:800;text-align:right;letter-spacing:-.02em;margin-top:4px;min-height:58px;word-break:break-all;font-variant-numeric:tabular-nums;transition:color .15s}
+  .result.preview{color:rgba(255,255,255,.45);font-weight:600}
+  .result.err{color:#ff9a9a;font-size:24px}
+
+  .keys{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:16px}
+  .key{height:54px;border:none;border-radius:12px;font-family:inherit;font-size:17px;font-weight:600;cursor:pointer;background:var(--bg);color:var(--ink);transition:background .1s,transform .06s;user-select:none;touch-action:manipulation;position:relative;overflow:hidden}
+  .key:hover{background:#e9edf3}
+  .key:active,.key.pressed{transform:scale(.92);background:#dde3eb}
+  .key.fn{background:#eef6fb;color:var(--steel);font-size:15px}
+  .key.fn:hover{background:#e0f0f9}
+  .key.op{background:#e6f6fc;color:var(--accent);font-size:20px;font-weight:700}
+  .key.op:hover{background:#d4effa}
+  .key.num{background:#fff;border:1px solid var(--line);font-size:19px}
+  .key.num:hover{background:#f7f9fb}
+  .key.clear{background:#fff1e8;color:var(--accent-2);font-weight:700}
+  .key.eq{background:var(--accent);color:#fff;font-size:22px;font-weight:800}
+  .key.eq:hover{background:#0092c9}
+  .key.eq:active{background:#0082b3}
+  .key sup{font-size:10px}
+  @media(max-width:520px){.keys{gap:6px;padding:12px}.key{height:48px;font-size:15px}.key.num{font-size:17px}.key.fn{font-size:13px}}
+
+  /* SIDE */
+  .side{display:flex;flex-direction:column;gap:16px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .panel h3{font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .panel h3 button{font-family:inherit;font-size:12px;font-weight:600;color:var(--ink-3);background:none;border:none;cursor:pointer;padding:4px 8px;border-radius:6px}
+  .panel h3 button:hover{background:var(--bg);color:var(--ink)}
+  .history{list-style:none;max-height:340px;overflow-y:auto}
+  .history li{padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .1s;text-align:right}
+  .history li:hover{background:var(--bg)}
+  .history li:active{transform:scale(.98)}
+  .history .h-e{font-size:13px;color:var(--ink-3);word-break:break-all}
+  .history .h-r{font-size:18px;font-weight:700;word-break:break-all}
+  .empty{font-size:13px;color:var(--ink-3);text-align:center;padding:20px 0}
+  .tips{font-size:13px;color:var(--ink-2);line-height:1.8}
+  .tips kbd{font-family:inherit;font-size:11px;font-weight:700;padding:2px 6px;border-radius:5px;background:var(--bg);border:1px solid var(--line)}
+  @media(max-width:860px){.tips-panel{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand"><i></i>바이브코딩 결과물 1</span>
+    <a class="home-btn" href="https://gosgmwoigzajksm.github.io/hdportpolio">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></svg>
+      메인으로
+    </a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="page-head">
+    <div class="label">PROJECT 01 · VIBE CODING</div>
+    <h1>공학용 계산기</h1>
+    <p>삼각함수 · 로그 · 거듭제곱 · 팩토리얼 지원 / 키보드 입력 가능</p>
+  </div>
+
+  <div class="layout">
+    <div class="calc">
+      <div class="screen">
+        <div class="screen-top">
+          <div class="modes">
+            <span class="chip on" id="angle">DEG</span>
+            <span class="chip" id="second">2nd</span>
+          </div>
+          <span class="ans-tag" id="ansTag">Ans = 0</span>
+        </div>
+        <div class="expr" id="expr">&nbsp;</div>
+        <div class="result" id="result">0</div>
+      </div>
+
+      <div class="keys" id="keys">
+        <button class="key fn" data-f="sin" data-f2="asin">sin</button>
+        <button class="key fn" data-f="cos" data-f2="acos">cos</button>
+        <button class="key fn" data-f="tan" data-f2="atan">tan</button>
+        <button class="key fn" data-f="ln" data-f2="exp">ln</button>
+        <button class="key fn" data-f="log" data-f2="10^">log</button>
+        <button class="key clear" data-a="clear">AC</button>
+
+        <button class="key fn" data-i="^2">x²</button>
+        <button class="key fn" data-i="^">xʸ</button>
+        <button class="key fn" data-i="√(">√</button>
+        <button class="key fn" data-i="!">n!</button>
+        <button class="key fn" data-i="1/(">1/x</button>
+        <button class="key clear" data-a="back">⌫</button>
+
+        <button class="key fn" data-i="(">(</button>
+        <button class="key fn" data-i=")">)</button>
+        <button class="key num" data-i="7">7</button>
+        <button class="key num" data-i="8">8</button>
+        <button class="key num" data-i="9">9</button>
+        <button class="key op" data-i="÷">÷</button>
+
+        <button class="key fn" data-i="π">π</button>
+        <button class="key fn" data-i="e">e</button>
+        <button class="key num" data-i="4">4</button>
+        <button class="key num" data-i="5">5</button>
+        <button class="key num" data-i="6">6</button>
+        <button class="key op" data-i="×">×</button>
+
+        <button class="key fn" data-i="%">%</button>
+        <button class="key fn" data-i="Ans">Ans</button>
+        <button class="key num" data-i="1">1</button>
+        <button class="key num" data-i="2">2</button>
+        <button class="key num" data-i="3">3</button>
+        <button class="key op" data-i="−">−</button>
+
+        <button class="key fn" data-a="neg">±</button>
+        <button class="key fn" data-i="E">EXP</button>
+        <button class="key num" data-i="0">0</button>
+        <button class="key num" data-i=".">.</button>
+        <button class="key eq" data-a="eval">=</button>
+        <button class="key op" data-i="+">+</button>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="panel">
+        <h3>계산 기록 <button id="clearHist">지우기</button></h3>
+        <ul class="history" id="history"><li class="empty">아직 기록이 없습니다</li></ul>
+      </div>
+      <div class="panel tips-panel">
+        <h3>키보드 단축키</h3>
+        <div class="tips">
+          <kbd>0-9</kbd> <kbd>+ - * /</kbd> <kbd>^</kbd> <kbd>( )</kbd> 입력<br>
+          <kbd>Enter</kbd> 계산 · <kbd>Backspace</kbd> 지우기<br>
+          <kbd>Esc</kbd> 전체 삭제 · <kbd>!</kbd> 팩토리얼<br>
+          <kbd>s</kbd> sin · <kbd>c</kbd> cos · <kbd>t</kbd> tan<br>
+          <kbd>l</kbd> log · <kbd>n</kbd> ln · <kbd>p</kbd> π · <kbd>r</kbd> √
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const exprEl = $('expr'), resEl = $('result'), histEl = $('history');
+  let expr = '', ans = 0, deg = true, second = false, justEvaluated = false;
+  const history = [];
+
+  /* ===== 수식 파서 (eval 미사용) ===== */
+  const FUNCS = {
+    sin: x => Math.sin(toRad(x)), cos: x => Math.cos(toRad(x)), tan: x => {
+      const r = toRad(x); if (Math.abs(Math.cos(r)) < 1e-12) throw Error('정의되지 않음'); return Math.tan(r);
+    },
+    asin: x => fromRad(Math.asin(x)), acos: x => fromRad(Math.acos(x)), atan: x => fromRad(Math.atan(x)),
+    ln: x => Math.log(x), log: x => Math.log10(x), exp: x => Math.exp(x), '√': x => Math.sqrt(x)
+  };
+  const toRad = x => deg ? x * Math.PI / 180 : x;
+  const fromRad = x => deg ? x * 180 / Math.PI : x;
+
+  function tokenize(s) {
+    const t = []; let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (c === ' ') { i++; continue; }
+      if (/[0-9.]/.test(c)) {
+        let j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++;
+        if (s[j] === 'E') { let k = j + 1; if (s[k] === '−' || s[k] === '-' || s[k] === '+') k++; if (/[0-9]/.test(s[k] || '')) { j = k; while (j < s.length && /[0-9]/.test(s[j])) j++; } }
+        const str = s.slice(i, j).replace('−', '-');
+        if ((str.match(/\./g) || []).length > 1 || isNaN(parseFloat(str))) throw Error('숫자 오류');
+        t.push({ type: 'num', v: parseFloat(str) }); i = j; continue;
+      }
+      if (s.startsWith('Ans', i)) { t.push({ type: 'num', v: ans }); i += 3; continue; }
+      if (c === 'π') { t.push({ type: 'num', v: Math.PI }); i++; continue; }
+      const fn = Object.keys(FUNCS).sort((a, b) => b.length - a.length).find(f => s.startsWith(f, i));
+      if (fn) { t.push({ type: 'fn', v: fn }); i += fn.length; continue; }
+      if (c === 'e') { t.push({ type: 'num', v: Math.E }); i++; continue; }
+      const map = { '+': '+', '−': '-', '-': '-', '×': '*', '*': '*', '÷': '/', '/': '/', '^': '^', '!': '!', '%': '%', '(': '(', ')': ')' };
+      if (map[c]) { t.push({ type: 'op', v: map[c] }); i++; continue; }
+      throw Error('입력 오류');
+    }
+    return t;
+  }
+
+  function parse(tokens) {
+    let p = 0;
+    const peek = () => tokens[p], next = () => tokens[p++];
+    const isOp = v => peek() && peek().type === 'op' && peek().v === v;
+    const startsPrimary = () => { const k = peek(); return k && (k.type === 'num' || k.type === 'fn' || (k.type === 'op' && k.v === '(')); };
+
+    function expression() {
+      let v = term();
+      while (isOp('+') || isOp('-')) { const o = next().v; const r = term(); v = o === '+' ? v + r : v - r; }
+      return v;
+    }
+    function term() {
+      let v = unary();
+      while (true) {
+        if (isOp('*')) { next(); v *= unary(); }
+        else if (isOp('/')) { next(); const r = unary(); if (r === 0) throw Error('0으로 나눌 수 없음'); v /= r; }
+        else if (startsPrimary()) v *= unary();            // 암시적 곱셈: 2π, 3(4), 2sin(30)
+        else break;
+      }
+      return v;
+    }
+    function unary() {
+      if (isOp('-')) { next(); return -unary(); }
+      if (isOp('+')) { next(); return unary(); }
+      return power();
+    }
+    function power() {
+      const b = postfix();
+      if (isOp('^')) { next(); return Math.pow(b, unary()); } // 오른쪽 결합
+      return b;
+    }
+    function postfix() {
+      let v = primary();
+      while (isOp('!') || isOp('%')) {
+        if (next().v === '!') v = factorial(v); else v = v / 100;
+      }
+      return v;
+    }
+    function primary() {
+      const k = next();
+      if (!k) throw Error('수식 미완성');
+      if (k.type === 'num') return k.v;
+      if (k.type === 'fn') {
+        let arg;
+        if (isOp('(')) { next(); arg = expression(); if (isOp(')')) next(); }
+        else arg = power();
+        return FUNCS[k.v](arg);
+      }
+      if (k.type === 'op' && k.v === '(') { const v = expression(); if (isOp(')')) next(); return v; }
+      throw Error('수식 오류');
+    }
+    const v = expression();
+    if (p < tokens.length) throw Error('수식 오류');
+    return v;
+  }
+
+  function factorial(n) {
+    if (n < 0 || !Number.isInteger(n)) throw Error('정수만 가능');
+    if (n > 170) return Infinity;
+    let r = 1; for (let i = 2; i <= n; i++) r *= i; return r;
+  }
+
+  function evaluate(s) {
+    if (!s.trim()) return null;
+    const v = parse(tokenize(s.replace(/10\^/g, '10^')));
+    if (Number.isNaN(v)) throw Error('정의되지 않음');
+    if (!Number.isFinite(v)) throw Error('범위 초과');
+    return v;
+  }
+
+  function fmt(v) {
+    if (Math.abs(v) < 1e-12) v = 0;
+    const r = parseFloat(v.toPrecision(12));
+    if (r !== 0 && (Math.abs(r) >= 1e12 || Math.abs(r) < 1e-7)) return r.toExponential(6).replace(/\.?0+e/, 'e');
+    return r.toLocaleString('en-US', { maximumFractionDigits: 10 });
+  }
+
+  /* ===== 화면 ===== */
+  const openCount = s => (s.match(/\(/g) || []).length - (s.match(/\)/g) || []).length;
+
+  function render() {
+    const missing = Math.max(0, openCount(expr));
+    exprEl.innerHTML = expr ? escape(expr) + '<span class="ghost">' + ')'.repeat(missing) + '</span>' : '&nbsp;';
+    resEl.className = 'result preview';
+    try {
+      const v = evaluate(expr + ')'.repeat(missing));
+      resEl.textContent = v === null ? '0' : fmt(v);
+    } catch { resEl.textContent = expr ? '…' : '0'; }
+  }
+  const escape = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+
+  function insert(s) {
+    if (justEvaluated) {
+      // 계산 직후 연산자를 누르면 Ans를 이어서 계산
+      if (/^[+−×÷^!%]/.test(s) || s === '^2') expr = 'Ans';
+      else expr = '';
+      justEvaluated = false;
+    }
+    expr += s;
+    render();
+  }
+
+  function doEval() {
+    if (!expr) return;
+    const full = expr + ')'.repeat(Math.max(0, openCount(expr)));
+    try {
+      const v = evaluate(full);
+      ans = v;
+      $('ansTag').textContent = 'Ans = ' + fmt(v);
+      exprEl.textContent = full + ' =';
+      resEl.className = 'result';
+      resEl.textContent = fmt(v);
+      addHistory(full, v);
+      expr = ''; justEvaluated = true;
+    } catch (e) {
+      resEl.className = 'result err';
+      resEl.textContent = e.message || '오류';
+    }
+  }
+
+  function addHistory(e, v) {
+    history.unshift({ e, v });
+    if (history.length > 30) history.pop();
+    histEl.innerHTML = history.map((h, i) => `<li data-i="${i}"><div class="h-e">${escape(h.e)} =</div><div class="h-r">${fmt(h.v)}</div></li>`).join('');
+  }
+
+  function backspace() {
+    if (justEvaluated) { expr = ''; justEvaluated = false; render(); return; }
+    const tails = ['asin(', 'acos(', 'atan(', 'sin(', 'cos(', 'tan(', 'exp(', 'log(', 'ln(', '√(', '1/(', '10^(', 'Ans'];
+    const t = tails.find(x => expr.endsWith(x));
+    expr = t ? expr.slice(0, -t.length) : expr.slice(0, -1);
+    render();
+  }
+
+  function negate() {
+    if (justEvaluated) { expr = 'Ans'; justEvaluated = false; }
+    if (expr.startsWith('−(') && expr.endsWith(')') && openCount(expr.slice(2, -1)) === 0) expr = expr.slice(2, -1);
+    else if (expr) expr = '−(' + expr + ')';
+    else expr = '−';
+    render();
+  }
+
+  function setSecond(on) {
+    second = on;
+    $('second').classList.toggle('on', on);
+    $('second').classList.toggle('second', on);
+    document.querySelectorAll('[data-f]').forEach(b => {
+      const f = on ? b.dataset.f2 : b.dataset.f;
+      b.innerHTML = f === 'asin' ? 'sin<sup>-1</sup>' : f === 'acos' ? 'cos<sup>-1</sup>' : f === 'atan' ? 'tan<sup>-1</sup>' : f === 'exp' ? 'e<sup>x</sup>' : f === '10^' ? '10<sup>x</sup>' : f;
+    });
+  }
+
+  function press(btn) {
+    const { a, i, f, f2 } = btn.dataset;
+    if (a === 'clear') { expr = ''; justEvaluated = false; render(); }
+    else if (a === 'back') backspace();
+    else if (a === 'eval') doEval();
+    else if (a === 'neg') negate();
+    else if (f) { const fn = second ? f2 : f; insert(fn === '10^' ? '10^(' : fn + '('); if (second) setSecond(false); }
+    else if (i) insert(i);
+  }
+
+  /* ===== 이벤트: pointerdown으로 즉시 반응 ===== */
+  $('keys').addEventListener('pointerdown', e => {
+    const b = e.target.closest('.key'); if (!b) return;
+    e.preventDefault(); press(b);
+    if (navigator.vibrate) navigator.vibrate(8);
+  });
+  $('keys').addEventListener('click', e => { if (e.detail === 0) { const b = e.target.closest('.key'); if (b) press(b); } }); // 키보드 접근성(Tab+Enter)
+
+  $('angle').addEventListener('pointerdown', () => { deg = !deg; $('angle').textContent = deg ? 'DEG' : 'RAD'; $('angle').classList.toggle('on', deg); render(); });
+  $('second').addEventListener('pointerdown', () => setSecond(!second));
+
+  histEl.addEventListener('pointerdown', e => {
+    const li = e.target.closest('li[data-i]'); if (!li) return;
+    const h = history[+li.dataset.i];
+    if (justEvaluated) { expr = ''; justEvaluated = false; }
+    expr += '(' + h.e + ')'; render();
+  });
+  $('clearHist').addEventListener('click', () => { history.length = 0; histEl.innerHTML = '<li class="empty">아직 기록이 없습니다</li>'; });
+
+  /* ===== 키보드 ===== */
+  const keyMap = { '*': '×', '/': '÷', '-': '−', '+': '+', '^': '^', '(': '(', ')': ')', '.': '.', '!': '!', '%': '%', 'p': 'π', 'e': 'e', 'r': '√(', 's': 'sin(', 'c': 'cos(', 't': 'tan(', 'l': 'log(', 'n': 'ln(' };
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    let handled = true;
+    if (/^[0-9]$/.test(e.key)) insert(e.key);
+    else if (keyMap[e.key]) insert(keyMap[e.key]);
+    else if (e.key === 'Enter' || e.key === '=') doEval();
+    else if (e.key === 'Backspace') backspace();
+    else if (e.key === 'Escape' || e.key === 'Delete') { expr = ''; justEvaluated = false; render(); }
+    else handled = false;
+    if (handled) {
+      e.preventDefault();
+      const b = [...document.querySelectorAll('.key')].find(k => k.dataset.i === e.key || k.dataset.i === keyMap[e.key] || (e.key === 'Enter' && k.dataset.a === 'eval') || (e.key === 'Backspace' && k.dataset.a === 'back'));
+      if (b) { b.classList.add('pressed'); setTimeout(() => b.classList.remove('pressed'), 100); }
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
