@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>홍길동 | 냉연정비1팀 2CGL 전기 담당</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f4f6f9; --surface:#ffffff; --ink:#0f1b2d; --ink-2:#4a5568; --ink-3:#8a94a6;
+    --line:#e3e8ef; --navy:#0b2545; --steel:#1f4e79; --accent:#00a3e0; --accent-2:#ff7a1a;
+    --radius:16px; --shadow:0 1px 2px rgba(15,27,45,.06),0 8px 24px rgba(15,27,45,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Pretendard,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ===== NAV ===== */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+  .brand i{width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block}
+  .menu{display:flex;gap:4px}
+  .menu a{font-size:14px;font-weight:600;color:var(--ink-2);padding:8px 12px;border-radius:8px;transition:background .12s,color .12s}
+  .menu a:hover{background:var(--bg);color:var(--ink)}
+  .menu a:active{transform:scale(.96)}
+  @media(max-width:640px){.menu a:not(.cta){display:none}}
+
+  /* ===== HERO ===== */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--steel) 100%);color:#fff;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(to bottom,#000,transparent)}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(0,163,224,.35),transparent 70%)}
+  .hero .wrap{position:relative;z-index:1;padding-top:72px;padding-bottom:80px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.25)}
+  .hero h1{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:20px 0 12px}
+  .hero h1 span{color:var(--accent)}
+  .hero p.lead{font-size:clamp(15px,2vw,18px);color:rgba(255,255,255,.8);max-width:560px}
+  .hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .hero .tags span{font-size:13px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15)}
+  .avatar{width:180px;height:180px;border-radius:28px;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:64px;font-weight:800;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  @media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:56px}.avatar{width:96px;height:96px;font-size:36px;border-radius:20px;order:-1}}
+
+  /* ===== QUICK INFO ===== */
+  .info{margin-top:-40px;position:relative;z-index:2}
+  .info-grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .info-grid div{padding:22px 24px;border-right:1px solid var(--line)}
+  .info-grid div:last-child{border-right:none}
+  .info-grid small{display:block;font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.04em;margin-bottom:4px}
+  .info-grid strong{font-size:16px;font-weight:700}
+  @media(max-width:760px){.info-grid{grid-template-columns:1fr 1fr}.info-grid div:nth-child(2){border-right:none}.info-grid div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+  /* ===== SECTION ===== */
+  section{padding:72px 0 0}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:24px}
+  .sec-head .no{font-size:13px;font-weight:700;color:var(--accent)}
+  .sec-head h2{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.02em}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .about p{font-size:16px;color:var(--ink-2);margin-bottom:12px}
+  .about p:last-child{margin-bottom:0}
+  .about b{color:var(--ink)}
+
+  /* ===== DUTIES ===== */
+  .duty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .duty{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;cursor:pointer;transition:transform .12s ease,box-shadow .15s ease,border-color .15s ease;user-select:none}
+  .duty:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-2px)}
+  .duty:active{transform:scale(.97)}
+  .duty .ico{width:44px;height:44px;border-radius:12px;background:#e6f6fc;color:var(--steel);display:grid;place-items:center;margin-bottom:16px}
+  .duty .ico svg{width:22px;height:22px}
+  .duty h3{font-size:17px;font-weight:700;margin-bottom:6px}
+  .duty p{font-size:14px;color:var(--ink-2)}
+  .duty .more{max-height:0;overflow:hidden;transition:max-height .25s ease,margin .25s ease;font-size:13px;color:var(--ink-2)}
+  .duty .more li{margin-left:16px;margin-top:4px}
+  .duty.open{border-color:var(--accent);background:#fbfeff}
+  .duty.open .more{max-height:200px;margin-top:12px}
+  .duty .hint{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;color:var(--accent)}
+  .duty.open .hint::after{content:" 접기"}
+  .duty:not(.open) .hint::after{content:" 자세히"}
+  @media(max-width:860px){.duty-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.duty-grid{grid-template-columns:1fr}}
+
+  /* ===== TIMELINE ===== */
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .t-item{position:relative;padding-bottom:28px}
+  .t-item:last-child{padding-bottom:0}
+  .t-item::before{content:"";position:absolute;left:-28px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--surface);border:3px solid var(--steel)}
+  .t-item.now::before{border-color:var(--accent);box-shadow:0 0 0 5px rgba(0,163,224,.18)}
+  .t-date{font-size:13px;font-weight:700;color:var(--accent)}
+  .t-item h4{font-size:17px;font-weight:700;margin:2px 0 4px}
+  .t-item p{font-size:14px;color:var(--ink-2)}
+
+  .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .skills span{font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2)}
+
+  /* ===== PROJECTS ===== */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .proj{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:220px;padding:28px;border-radius:20px;background:var(--surface);border:1px solid var(--line);transition:transform .1s ease,box-shadow .15s ease,border-color .15s ease;-webkit-user-select:none;user-select:none}
+  .proj:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(15,27,45,.12);border-color:transparent}
+  .proj:active{transform:scale(.97);transition-duration:.05s}
+  .proj .num{font-size:72px;font-weight:900;line-height:1;letter-spacing:-.05em;color:var(--line);transition:color .15s}
+  .proj:hover .num{color:var(--accent)}
+  .proj .label{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.06em}
+  .proj h3{font-size:20px;font-weight:800;margin-top:4px}
+  .proj .go{position:absolute;top:24px;right:24px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);transition:background .15s,transform .15s}
+  .proj:hover .go{background:var(--accent);color:#fff;transform:rotate(-45deg)}
+  .proj.final{background:linear-gradient(135deg,var(--navy),var(--steel));color:#fff;border:none}
+  .proj.final .num{color:rgba(255,255,255,.18)}
+  .proj.final:hover .num{color:var(--accent-2)}
+  .proj.final .label{color:rgba(255,255,255,.65)}
+  .proj.final .go{background:rgba(255,255,255,.15)}
+  .proj.final:hover .go{background:var(--accent-2)}
+  .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(0,163,224,.3);animation:rip .5s ease-out forwards;pointer-events:none}
+  .proj.final .ripple{background:rgba(255,255,255,.35)}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  @media(max-width:860px){.proj-grid{grid-template-columns:1fr}.proj{min-height:150px;flex-direction:row;align-items:flex-end}.proj .num{font-size:56px}}
+
+  footer{margin-top:88px;padding:32px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand"><i></i>홍길동</a> <!-- ✏️ 이름 -->
+    <div class="menu">
+      <a href="#about">소개</a>
+      <a href="#duty">담당 업무</a>
+      <a href="#career">경력</a>
+      <a href="#projects" class="cta">프로젝트</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="badge"><span class="dot"></span>현대제철 · 냉연정비1팀</span>
+      <h1>설비가 멈추지 않도록,<br><span>전기</span>로 라인을 지킵니다.</h1>
+      <p class="lead">1냉연 공장 2CGL(연속용융아연도금라인) 전기 담당자 <b>홍길동</b>입니다. 안정적인 설비 운영과 데이터 기반 정비 개선을 지향합니다.</p> <!-- ✏️ 이름 -->
+      <div class="tags">
+        <span>⚡ 전기설비 정비</span><span>🔧 PLC · 드라이브</span><span>📈 예방정비</span><span>💻 바이브코딩</span>
+      </div>
+    </div>
+    <div class="avatar">홍</div> <!-- ✏️ 이름 첫 글자 -->
+  </div>
+</header>
+
+<div class="wrap info reveal">
+  <div class="info-grid">
+    <div><small>회사</small><strong>현대제철</strong></div>
+    <div><small>소속</small><strong>냉연정비1팀</strong></div>
+    <div><small>담당 공장</small><strong>1냉연 공장</strong></div>
+    <div><small>담당 설비</small><strong>2CGL 전기</strong></div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="about" class="reveal">
+    <div class="sec-head"><span class="no">01</span><h2>자기소개</h2></div>
+    <div class="card about">
+      <!-- ✏️ 자기소개 문구 -->
+      <p>안녕하세요. 현대제철 <b>냉연정비1팀</b>에서 <b>1냉연 공장 2CGL 전기설비</b>를 담당하고 있는 홍길동입니다.</p>
+      <p>2CGL은 냉연 강판에 아연 도금을 입히는 연속 공정 라인으로, 한 구간의 정지가 전체 생산에 영향을 주는 설비입니다. 저는 모터·드라이브·PLC 등 전기 계통의 <b>안정성 확보</b>와 <b>돌발 고장 최소화</b>를 핵심 목표로 일하고 있습니다.</p>
+      <p>최근에는 현장 업무를 더 빠르고 정확하게 만들기 위해 바이브코딩으로 업무용 도구를 직접 만들어 보고 있습니다.</p>
+    </div>
+  </section>
+
+  <section id="duty" class="reveal">
+    <div class="sec-head"><span class="no">02</span><h2>담당 업무</h2></div>
+    <div class="duty-grid">
+      <div class="duty" tabindex="0">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>전기설비 유지보수</h3>
+        <p>2CGL 라인 전기 계통 점검 및 정비</p>
+        <ul class="more"><li>수배전반·MCC 점검</li><li>모터·케이블 절연 관리</li><li>정기 보수(OH) 전기 작업</li></ul>
+        <span class="hint">＋</span>
+      </div>
+      <div class="duty" tabindex="0">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M9 16v4M15 16v4M7 8h4M7 12h2"/></svg></div>
+        <h3>PLC · 제어 시스템</h3>
+        <p>라인 제어 로직 관리 및 개선</p>
+        <ul class="more"><li>PLC 로직 분석·수정</li><li>HMI 화면 관리</li><li>인터록·시퀀스 점검</li></ul>
+        <span class="hint">＋</span>
+      </div>
+      <div class="duty" tabindex="0">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+        <h3>드라이브 · 모터</h3>
+        <p>인버터 드라이브 및 구동 설비 관리</p>
+        <ul class="more"><li>드라이브 파라미터 관리</li><li>장력·속도 제어 점검</li><li>예비품 관리</li></ul>
+        <span class="hint">＋</span>
+      </div>
+      <div class="duty" tabindex="0">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></svg></div>
+        <h3>돌발 고장 대응</h3>
+        <p>설비 트러블 신속 조치 및 원인 분석</p>
+        <ul class="more"><li>현장 긴급 조치</li><li>고장 원인 분석·보고</li><li>재발 방지 대책 수립</li></ul>
+        <span class="hint">＋</span>
+      </div>
+      <div class="duty" tabindex="0">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg></div>
+        <h3>예방정비 · 개선</h3>
+        <p>데이터 기반 정비 계획 및 설비 개선</p>
+        <ul class="more"><li>점검 이력·트렌드 관리</li><li>설비 개선 과제 수행</li><li>정비 표준 수립</li></ul>
+        <span class="hint">＋</span>
+      </div>
+      <div class="duty" tabindex="0">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>전기 안전 관리</h3>
+        <p>작업 안전 및 설비 안전 확보</p>
+        <ul class="more"><li>LOTO 등 안전 절차 준수</li><li>작업 전 위험성 평가</li><li>전기 안전 점검</li></ul>
+        <span class="hint">＋</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="career" class="reveal">
+    <div class="sec-head"><span class="no">03</span><h2>주요 경력</h2></div>
+    <div class="card">
+      <!-- ✏️ 경력 내용과 연도를 실제 정보로 수정하세요 -->
+      <div class="timeline">
+        <div class="t-item now">
+          <div class="t-date">20XX — 현재</div>
+          <h4>현대제철 냉연정비1팀 · 1냉연 2CGL 전기 담당</h4>
+          <p>2CGL 라인 전기설비 유지보수, 제어 시스템 관리, 돌발 고장 대응 및 설비 개선</p>
+        </div>
+        <div class="t-item">
+          <div class="t-date">20XX</div>
+          <h4>설비 개선 과제 수행</h4>
+          <p>예: 드라이브 노후 교체, 고장 다발 구간 개선 등 주요 성과를 적어주세요</p>
+        </div>
+        <div class="t-item">
+          <div class="t-date">20XX</div>
+          <h4>현대제철 입사</h4>
+          <p>냉연정비1팀 배치</p>
+        </div>
+        <div class="t-item">
+          <div class="t-date">20XX</div>
+          <h4>학력 / 자격</h4>
+          <p>예: OO대학교 전기공학과 졸업 · 전기기사 취득</p>
+        </div>
+      </div>
+    </div>
+    <div class="skills">
+      <span>전기기사</span><span>PLC</span><span>인버터 드라이브</span><span>수배전 설비</span><span>CGL 공정</span><span>AI 활용 · 바이브코딩</span>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="sec-head"><span class="no">04</span><h2>프로젝트</h2></div>
+    <div class="proj-grid">
+      <a href="1.html" class="proj">
+        <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="num">1</div>
+        <div><div class="label">VIBE CODING</div><h3>바이브코딩 결과물 1</h3></div>
+      </a>
+      <a href="2.html" class="proj">
+        <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="num">2</div>
+        <div><div class="label">VIBE CODING</div><h3>바이브코딩 결과물 2</h3></div>
+      </a>
+      <a href="3.html" class="proj final">
+        <span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div class="num">3</div>
+        <div><div class="label">FINAL PROJECT</div><h3>최종 프로젝트</h3></div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 홍길동 · 현대제철 냉연정비1팀</span>
+    <span>1냉연 2CGL 전기</span>
+  </div>
+</footer>
+
+<script>
+  // 담당 업무 카드: 클릭/엔터로 상세 펼치기
+  document.querySelectorAll('.duty').forEach(el => {
+    const toggle = () => el.classList.toggle('open');
+    el.addEventListener('click', toggle);
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
+
+  // 프로젝트 버튼: 누르는 즉시 리플 효과
+  document.querySelectorAll('.proj').forEach(el => {
+    el.addEventListener('pointerdown', e => {
+      const r = el.getBoundingClientRect();
+      const size = Math.max(r.width, r.height);
+      const s = document.createElement('span');
+      s.className = 'ripple';
+      s.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size/2}px;top:${e.clientY - r.top - size/2}px`;
+      el.appendChild(s);
+      setTimeout(() => s.remove(), 500);
+    });
+  });
+
+  // 스크롤 시 섹션 등장
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
